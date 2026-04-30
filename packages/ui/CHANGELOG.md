@@ -6,6 +6,13 @@
 
 -   `InputControl`: Narrow the TypeScript type of the `label` prop to plain strings ([#77860](https://github.com/WordPress/gutenberg/pull/77860)).
 
+### New Features
+
+-   `Card`: `Card.FullBleed` now supports edge-bumping in additional positions:
+    -   As the **first child of `Card.Header`**, it extends flush to the card's top and side edges — ideal for hero images. Any siblings that follow (e.g. `Card.Title`) retain normal padding above them.
+    -   As the **sole child of `Card.Content`**, it extends flush to the card's side edges and additionally to the top edge when `Content` is the first card child, or the bottom edge when it is the last. This enables full-bleed content panels with or without a header above them.
+    -   The card's existing `overflow: clip` and `border-radius` handle rounded-corner clipping in all cases.
+
 ### Bug Fixes
 
 -   `Select`: Hide the browser focus ring on highlighted popup items ([#77919](https://github.com/WordPress/gutenberg/pull/77919)).
