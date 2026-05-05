@@ -163,17 +163,18 @@ function WrapModeEdit( { innerTemplateId, blockProps, clientId } ) {
 		[]
 	);
 
-	const editOriginalToolbar = onNavigateToEntityRecord && (
+	const editTemplateToolbar = onNavigateToEntityRecord && (
 		<BlockControls group="other">
 			<ToolbarButton
 				onClick={ () =>
 					onNavigateToEntityRecord( {
 						postId: innerTemplateId,
 						postType: 'wp_template',
+						focusMode: false,
 					} )
 				}
 			>
-				{ __( 'Edit original' ) }
+				{ __( 'Edit template' ) }
 			</ToolbarButton>
 		</BlockControls>
 	);
@@ -181,7 +182,7 @@ function WrapModeEdit( { innerTemplateId, blockProps, clientId } ) {
 	if ( ! blocks ) {
 		return (
 			<>
-				{ editOriginalToolbar }
+				{ editTemplateToolbar }
 				<div { ...blockProps }>
 					<Placeholder
 						icon={ icon }
@@ -197,7 +198,7 @@ function WrapModeEdit( { innerTemplateId, blockProps, clientId } ) {
 
 	return (
 		<>
-			{ editOriginalToolbar }
+			{ editTemplateToolbar }
 			<div { ...innerBlocksProps } />
 		</>
 	);
@@ -206,8 +207,8 @@ function WrapModeEdit( { innerTemplateId, blockProps, clientId } ) {
 /**
  * Direct-edit-root rendering: the user is editing `root.html`. Show a
  * non-editable preview of the active theme's home-hierarchy fallback (or a
- * user-picked template) inside this slot, with an "Edit original" button to
- * navigate to focus mode for the previewed template.
+ * user-picked template) inside this slot, with an "Edit template" button to
+ * open the previewed template in the regular template editor.
  */
 function PreviewModeEdit( { blockProps } ) {
 	// Per-session local state — the previewed template is an editor-only
@@ -334,7 +335,7 @@ function PreviewModeEdit( { blockProps } ) {
 		</InspectorControls>
 	);
 
-	const editOriginalToolbar = templateId &&
+	const editTemplateToolbar = templateId &&
 		canEditPreviewedTemplate &&
 		onNavigateToEntityRecord && (
 			<BlockControls group="other">
@@ -343,10 +344,11 @@ function PreviewModeEdit( { blockProps } ) {
 						onNavigateToEntityRecord( {
 							postId: templateId,
 							postType: 'wp_template',
+							focusMode: false,
 						} )
 					}
 				>
-					{ __( 'Edit original' ) }
+					{ __( 'Edit template' ) }
 				</ToolbarButton>
 			</BlockControls>
 		);
@@ -357,7 +359,7 @@ function PreviewModeEdit( { blockProps } ) {
 	if ( hasContent ) {
 		return (
 			<>
-				{ editOriginalToolbar }
+				{ editTemplateToolbar }
 				{ inspector }
 				<div { ...blockPreviewProps } />
 			</>
@@ -366,7 +368,7 @@ function PreviewModeEdit( { blockProps } ) {
 
 	return (
 		<>
-			{ editOriginalToolbar }
+			{ editTemplateToolbar }
 			{ inspector }
 			<div { ...blockProps }>
 				<Placeholder
