@@ -20,7 +20,14 @@ export default {
 	],
 	semverGroups: [
 		{
-			label: 'All dependencies must use caret ranges.',
+			label: 'TypeScript stays pinned at the root — `bin/packages/validate-typescript-version.js` requires an exact match between the root-declared and installed version.',
+			dependencies: [ 'typescript' ],
+			packages: [ 'gutenberg' ],
+			dependencyTypes: [ 'dev' ],
+			range: '',
+		},
+		{
+			label: 'All other dependencies must use caret ranges.',
 			packages: [ '**' ],
 			dependencyTypes: [ 'prod', 'dev' ],
 			range: '^',
