@@ -157,51 +157,21 @@ function WrapModeEdit( { innerTemplateId, blockProps, clientId } ) {
 	);
 	useWrapModeLocking( clientId, childClientIds );
 
-	const onNavigateToEntityRecord = useSelect(
-		( select ) =>
-			select( blockEditorStore ).getSettings().onNavigateToEntityRecord,
-		[]
-	);
-
-	const editTemplateToolbar = onNavigateToEntityRecord && (
-		<BlockControls group="other">
-			<ToolbarButton
-				onClick={ () =>
-					onNavigateToEntityRecord( {
-						postId: innerTemplateId,
-						postType: 'wp_template',
-						focusMode: false,
-					} )
-				}
-			>
-				{ __( 'Edit template' ) }
-			</ToolbarButton>
-		</BlockControls>
-	);
-
 	if ( ! blocks ) {
 		return (
-			<>
-				{ editTemplateToolbar }
-				<div { ...blockProps }>
-					<Placeholder
-						icon={ icon }
-						label={ __( 'Template Content' ) }
-						instructions={ __( 'Loading template…' ) }
-					>
-						<Spinner />
-					</Placeholder>
-				</div>
-			</>
+			<div { ...blockProps }>
+				<Placeholder
+					icon={ icon }
+					label={ __( 'Template Content' ) }
+					instructions={ __( 'Loading template…' ) }
+				>
+					<Spinner />
+				</Placeholder>
+			</div>
 		);
 	}
 
-	return (
-		<>
-			{ editTemplateToolbar }
-			<div { ...innerBlocksProps } />
-		</>
-	);
+	return <div { ...innerBlocksProps } />;
 }
 
 /**
