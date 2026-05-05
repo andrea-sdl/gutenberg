@@ -106,6 +106,7 @@ export function reinitializeEditor() {
 	} );
 }
 
+export { waitWhileSiteEditorLoading } from './components/layout/hooks';
 export { default as PluginTemplateSettingPanel } from './components/plugin-template-setting-panel';
 export { store } from './store';
 export * from './deprecated';
