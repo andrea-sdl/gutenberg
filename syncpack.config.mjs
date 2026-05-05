@@ -20,7 +20,7 @@ export default {
 	],
 	semverGroups: [
 		{
-			label: 'All dependencies use caret ranges.',
+			label: 'All dependencies must use caret ranges.',
 			packages: [ '**' ],
 			dependencyTypes: [ 'prod', 'dev' ],
 			range: '^',

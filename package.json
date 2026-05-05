@@ -219,9 +219,6 @@
 		"package-lock.json": [
 			"npm run lint:lockfile"
 		],
-		"**/package.json": [
-			"syncpack lint"
-		],
 		"packages/*/package.json": [
 			"wp-scripts lint-pkg-json"
 		],
