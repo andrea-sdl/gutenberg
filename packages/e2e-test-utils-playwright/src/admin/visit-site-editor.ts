@@ -53,11 +53,47 @@ export async function visitSiteEditor(
 	}
 
 	/**
-	 * Wait until the editor is loaded.
+	 * Wait until the editor is loaded. Uses the exported
+	 * `wp.editSite.waitWhileSiteEditorLoading` if available, otherwise
+	 * falls back to an inline polyfill using `wp.data` APIs directly.
 	 */
 	if ( ! query.size || postId || canvas === 'edit' ) {
-		await this.page.evaluate( () =>
-			window.wp.editSite.waitWhileSiteEditorLoading()
-		);
+		await this.page.evaluate( () => {
+			if ( window.wp.editSite?.waitWhileSiteEditorLoading ) {
+				return window.wp.editSite.waitWhileSiteEditorLoading();
+			}
+
+			const MAX_LOADING_TIME = 10000;
+			const MAX_PAUSE_TIME = 100;
+
+			return new Promise< void >( ( resolve ) => {
+				let pauseTimeout: ReturnType< typeof setTimeout > | undefined;
+
+				function finish() {
+					unsubscribe();
+					clearTimeout( pauseTimeout );
+					clearTimeout( maxTimeout );
+					resolve();
+				}
+
+				const maxTimeout = setTimeout( finish, MAX_LOADING_TIME );
+
+				const unsubscribe = window.wp.data.subscribe( () => {
+					const isResolving = window.wp.data
+						.select( 'core' )
+						.hasResolvingSelectors();
+
+					if ( isResolving ) {
+						clearTimeout( pauseTimeout );
+						pauseTimeout = undefined;
+						return;
+					}
+
+					if ( ! pauseTimeout ) {
+						pauseTimeout = setTimeout( finish, MAX_PAUSE_TIME );
+					}
+				}, 'core' );
+			} );
+		} );
 	}
 }
